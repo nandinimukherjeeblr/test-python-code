@@ -1,4 +1,4 @@
-"""Greet the user and display their profile in a table."""
+"""Greet the users and display their profile in a table."""
 
 
 def prompt_for_input(prompt):
