@@ -1,4 +1,17 @@
-"""Greet Tia and display her profile in a table."""
+"""Greet the user and display their profile in a table."""
+
+
+def prompt_for_input(prompt):
+    """Prompt until the user provides non-empty input."""
+    while True:
+        try:
+            value = input(prompt).strip()
+        except EOFError:
+            print("\nInput required. Please run this script in an interactive terminal.")
+            raise SystemExit(1) from None
+        if value:
+            return value
+        print("Input cannot be empty. Please try again.")
 
 
 def display_table(data):
@@ -16,15 +29,16 @@ def display_table(data):
 
 
 def main():
-    print("Hello, Tia!")
+    name = prompt_for_input("What is your name? ")
+    print(f"Hello, {name}!")
     print("Please share a few details about yourself.\n")
 
-    age = input("What is your age? ").strip()
-    profession = input("What is your profession? ").strip()
-    place_of_birth = input("Where were you born? ").strip()
+    age = prompt_for_input("What is your age? ")
+    profession = prompt_for_input("What is your profession? ")
+    place_of_birth = prompt_for_input("Where were you born? ")
 
     profile = {
-        "Name": "Tia",
+        "Name": name,
         "Age": age,
         "Profession": profession,
         "Place of Birth": place_of_birth,
